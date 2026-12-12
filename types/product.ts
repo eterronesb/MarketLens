@@ -10,7 +10,7 @@ export interface Product {
     images: string[];
 }
 
-export interface PoductsResponse {
+export interface ProductsResponse {
     products: Product[];
     total: number;
     skip: number;
