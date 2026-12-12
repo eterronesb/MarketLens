@@ -6,14 +6,19 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #f5f5f5;
-  color: #222222;
+  background-color: #f1f5f9;
+  color: #1e293b;
 }
 
 main {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 32px;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 8px;
 }
 
 a {
@@ -30,4 +35,14 @@ button,
 select,
 textarea {
   font: inherit;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
 }

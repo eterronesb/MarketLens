@@ -1,0 +1,50 @@
+import type { Product, ProductsResponse } from "@/types/product";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+export async function getProducts(): Promise<Product[]> {
+  const response = await fetch(`${API_URL}/products?limit=30`, {
+    next: { revalidate: 60 },
+  });
+
+  if (!response.ok) {
+    throw new Error("Error al obtener los productos");
+  }
+
+  const data: ProductsResponse = await response.json();
+
+  return data.products;
+}
+
+export async function searchProducts(
+  search: string,
+  signal: AbortSignal
+): Promise<Product[]> {
+  const url = search.trim()
+    ? `${API_URL}/products/search?q=${encodeURIComponent(search.trim())}&limit=0`
+    : `${API_URL}/products?limit=0`;
+
+  const response = await fetch(url, { signal });
+
+  if (!response.ok) {
+    throw new Error("Error al buscar los productos");
+  }
+
+  const data: ProductsResponse = await response.json();
+
+  return data.products;
+}
+export async function getCategories(): Promise<string[]> {
+  const response = await fetch(
+    `${API_URL}/products/category-list`,
+    {
+      next: { revalidate: 60 },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Error al obtener las categorías");
+  }
+
+  return response.json();
+}
