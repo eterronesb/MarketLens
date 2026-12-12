@@ -2,5 +2,22 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
   gap: 24px;
-  margin-top: 32px;
+  margin-top: 20px;
+}
+
+.results {
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.empty {
+  margin-top: 24px;
+  padding: 48px;
+  text-align: center;
+  background-color: #ffffff;
+  color: #64748b;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
 }
