@@ -8,15 +8,16 @@ import styles from "./ProductList.module.css";
 
 interface ProductListProps {
   initialProducts: Product[];
+  categories: string[];
 }
 
 export default function ProductList({
   initialProducts,
+  categories,
 }: ProductListProps) {
   const {
     filters,
     updateFilters,
-    categories,
     filteredProducts,
     resetFilters,
     loading,

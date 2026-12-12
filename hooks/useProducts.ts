@@ -59,10 +59,6 @@ export function useProducts(initialProducts: Product[]) {
     };
   }, [filters, hasFilters]);
 
-  const categories = useMemo(() => {
-    return [...new Set(initialProducts.map((product) => product.category))]
-      .sort();
-  }, [initialProducts]);
 
   const filteredProducts = useMemo(() => {
     return filterProducts(products, filters);
@@ -91,7 +87,6 @@ export function useProducts(initialProducts: Product[]) {
     setProducts,
     filters,
     updateFilters,
-    categories,
     filteredProducts,
     resetFilters,
     loading,

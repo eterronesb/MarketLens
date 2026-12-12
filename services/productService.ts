@@ -34,3 +34,17 @@ export async function searchProducts(
 
   return data.products;
 }
+export async function getCategories(): Promise<string[]> {
+  const response = await fetch(
+    `${API_URL}/products/category-list`,
+    {
+      next: { revalidate: 60 },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Error al obtener las categorías");
+  }
+
+  return response.json();
+}
