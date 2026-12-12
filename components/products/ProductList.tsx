@@ -15,10 +15,12 @@ export default function ProductList({
 }: ProductListProps) {
   const {
     filters,
-    setFilters,
+    updateFilters,
     categories,
     filteredProducts,
     resetFilters,
+    loading,
+    error,
   } = useProducts(initialProducts);
 
   return (
@@ -26,24 +28,38 @@ export default function ProductList({
       <ProductFilters
         filters={filters}
         categories={categories}
-        onChange={setFilters}
+        onChange={updateFilters}
         onReset={resetFilters}
       />
 
-      <p className={styles.results}>
-        Productos encontrados: {filteredProducts.length}
-      </p>
+      {loading && (
+        <p className={styles.loading}>Cargando productos...</p>
+      )}
 
-      {filteredProducts.length === 0 ? (
-        <p className={styles.empty}>
-          No se han encontrado productos.
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
         </p>
-      ) : (
-        <div className={styles.grid}>
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+      )}
+
+      {!loading && !error && (
+        <>
+          <p className={styles.results}>
+            Productos encontrados: {filteredProducts.length}
+          </p>
+
+          {filteredProducts.length === 0 ? (
+            <p className={styles.empty}>
+              No se han encontrado productos.
+            </p>
+          ) : (
+            <div className={styles.grid}>
+              {filteredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+        </>
       )}
     </section>
   );
