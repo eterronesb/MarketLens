@@ -1,5 +1,6 @@
-import type { Product } from '@/types/product';
-import Image from 'next/image';
+import Image from "next/image";
+import type { Product } from "@/types/product";
+import styles from "./ProductCard.module.css";
 
 interface ProductCardProps {
   product: Product;
@@ -7,19 +8,30 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <article>
-        <Image
-            src={product.thumbnail}
-            alt={product.title}
-            width={300}
-            height={300}
-        />
+    <article className={styles.card}>
+      <Image
+        src={product.thumbnail}
+        alt={product.title}
+        width={300}
+        height={300}
+        className={styles.image}
+      />
 
-        <h2>{product.title}</h2>
-        <p>Categoria: {product.category}</p>
-        <p>Precio: {product.price} $</p>
-        <p>Valoracion: {product.rating}</p>
-        <p>Stock: {product.stock}</p>
+      <p className={styles.category}>{product.category}</p>
+
+      <h2 className={styles.title}>{product.title}</h2>
+
+      <p className={styles.price}>
+        {product.price.toFixed(2)} $
+      </p>
+
+      <div className={styles.details}>
+        <span className={styles.rating}>
+          ★ {product.rating}
+        </span>
+
+        <span>Stock: {product.stock}</span>
+      </div>
     </article>
-    );
+  );
 }

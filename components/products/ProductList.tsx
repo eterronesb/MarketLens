@@ -2,6 +2,7 @@
 
 import { Product } from "@/types/product";
 import ProductCard from "./ProductCard";
+import styles from "./ProductList.module.css";
 
 interface ProductListProps {
     initialProducts: Product[];
@@ -9,7 +10,7 @@ interface ProductListProps {
 
 export default function ProductList({ initialProducts }: ProductListProps) {
     return (
-        <section>
+        <section className={styles.grid}>
             {initialProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
             ))}
