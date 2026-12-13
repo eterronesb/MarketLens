@@ -48,3 +48,20 @@ export async function getCategories(): Promise<string[]> {
 
   return response.json();
 }
+export async function getProductById(
+  id: string
+): Promise<Product | null> {
+  const response = await fetch(`${API_URL}/products/${id}`, {
+    next: { revalidate: 60 },
+  });
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error("Error al obtener el producto");
+  }
+
+  return response.json();
+}
