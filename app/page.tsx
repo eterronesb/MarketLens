@@ -9,10 +9,11 @@ export default async function HomePage() {
 
   return (
     <main>
-      <h1>MarketLens</h1>
-      <p>Catálogo de productos</p>
+      <h1>Catálogo de productos</h1>
 
-      <ProductList initialProducts={products} categories={categories} />
+      <ProductList 
+        initialProducts={products}
+        categories={categories} />
     </main>
   );
 }
