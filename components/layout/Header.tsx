@@ -1,11 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import styles from "./Header.module.css";
 
 export default function Header() {
-  const { state } = useAuth();
+  const router = useRouter();
+  const { state, dispatch } = useAuth();
+
+  function handleLogout() {
+    dispatch({ type: "LOGOUT" });
+    router.replace("/login");
+  }
 
   return (
     <header className={styles.header}>
@@ -18,9 +25,19 @@ export default function Header() {
           <Link href="/">Catálogo</Link>
 
           {state.isAuthenticated ? (
-            <span className={styles.user}>
-              Hola, {state.user?.firstName}
-            </span>
+            <>
+              <span className={styles.user}>
+                Hola, {state.user?.firstName}
+              </span>
+
+              <button
+                type="button"
+                className={styles.button}
+                onClick={handleLogout}
+              >
+                Cerrar sesión
+              </button>
+            </>
           ) : (
             <Link href="/login" className={styles.button}>
               Iniciar sesión
