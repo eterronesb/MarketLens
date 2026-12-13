@@ -16,3 +16,13 @@ export interface ProductsResponse {
     skip: number;
     limit: number;
 }
+
+export type ProductUpdate = Pick<
+  Product,
+  "title" | "description" | "price" | "stock"
+>;
+
+export interface DeletedProduct extends Product {
+  isDeleted: boolean;
+  deletedOn: string;
+}
