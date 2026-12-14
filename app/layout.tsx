@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AuthProvider } from "@/context/AuthContext";
 import Header from "@/components/layout/Header";
 import "./globals.css";
+import { ProductProvider } from "@/context/ProductContext";
 
 export const metadata: Metadata = {
   title: "MarketLens",
@@ -17,8 +18,10 @@ export default function RootLayout({
     <html lang="es">
       <body>
         <AuthProvider>
-          <Header />
-          {children}
+          <ProductProvider>
+            <Header />
+            {children}
+          </ProductProvider>
         </AuthProvider>
       </body>
     </html>
