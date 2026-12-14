@@ -92,3 +92,43 @@
     font-size: 30px;
   }
 }
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.actions button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #ffffff;
+  transition: background-color 0.2s;
+}
+
+.editButton {
+  background-color: #2563eb;
+}
+
+.editButton:hover {
+  background-color: #1d4ed8;
+}
+
+.success {
+  padding: 14px;
+  border: 1px solid #bbf7d0;
+  background-color: #f0fdf4;
+  color: #15803d;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .actions button {
+    width: 100%;
+  }
+}
