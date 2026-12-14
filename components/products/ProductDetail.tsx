@@ -9,6 +9,7 @@ import ProductEditForm from "./ProductEditForm";
 import styles from "./ProductDetail.module.css";
 import { useRouter } from "next/navigation";
 import DeleteProductButton from "./DeleteProductButton";
+import { useProductContext } from "@/hooks/useProductContext";
 
 interface ProductDetailProps {
   product: Product;
@@ -19,13 +20,19 @@ export default function ProductDetail({
 }: ProductDetailProps) {
   const { state } = useAuth();
   const router = useRouter();
+  const {
+  updatedProducts,
+  deletedProducts,
+  saveProduct,
+  removeProduct,
+  } = useProductContext();
 
-  const [currentProduct, setCurrentProduct] = useState(product);
+  const currentProduct = updatedProducts[product.id] ?? product;
   const [isEditing, setIsEditing] = useState(false);
   const [message, setMessage] = useState("");
 
   function handleSave(updatedProduct: Product) {
-    setCurrentProduct(updatedProduct);
+    saveProduct(updatedProduct);
     setIsEditing(false);
     setMessage("Producto actualizado correctamente.");
   }
@@ -35,8 +42,20 @@ export default function ProductDetail({
     setIsEditing(true);
   }
 
-  function handleDelete() {
-  router.replace("/");
+  function handleDelete(id: number) {
+    removeProduct(id);
+    router.replace("/");
+  }
+
+  if (deletedProducts.includes(product.id)) {
+    return (
+      <section>
+        <Link href="/" className={styles.back}>
+          ← Volver al catálogo
+        </Link>
+        <p>Este producto ha sido eliminado.</p>
+      </section>
+    );
   }
 
   return (

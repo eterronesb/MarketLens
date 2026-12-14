@@ -3,6 +3,7 @@ import type { Product } from "@/types/product";
 import type { ProductFilters } from "@/types/productFilters";
 import { filterProducts } from "@/utils/filterProducts";
 import { searchProducts } from "@/services/productService";
+import { useProductContext } from "@/hooks/useProductContext";
 
 const initialFilters: ProductFilters = {
   search: "",
@@ -12,6 +13,9 @@ const initialFilters: ProductFilters = {
 };
 
 export function useProducts(initialProducts: Product[]) {
+
+  const { updatedProducts, deletedProducts } = useProductContext();
+
   const [products, setProducts] = useState<Product[]>(initialProducts);
 
   const [filters, setFilters] =
@@ -61,8 +65,21 @@ export function useProducts(initialProducts: Product[]) {
 
 
   const filteredProducts = useMemo(() => {
-    return filterProducts(products, filters);
-  }, [products, filters]);
+    const productMap = new Map(
+      products.map((product) => [product.id, product])
+    );
+
+    Object.values(updatedProducts).forEach((product) => {
+      if (productMap.has(product.id) || filters.search.trim()) {
+        productMap.set(product.id, product);
+      }
+    });
+
+    const availableProducts = Array.from(productMap.values())
+      .filter((product) => !deletedProducts.includes(product.id));
+
+    return filterProducts(availableProducts, filters);
+  }, [products, filters, updatedProducts, deletedProducts]);
 
   function updateFilters(newFilters: ProductFilters) {
     setFilters(newFilters);
