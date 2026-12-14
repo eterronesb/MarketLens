@@ -1,6 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types/product";
+import { useAuth } from "@/hooks/useAuth";
+import { useProductContext } from "@/hooks/useProductContext";
+import DeleteProductButton from "./DeleteProductButton";
 import styles from "./ProductCard.module.css";
 
 interface ProductCardProps {
@@ -8,6 +13,9 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const { state } = useAuth();
+  const { removeProduct } = useProductContext();
+
   return (
     <article className={styles.card}>
       <Link
@@ -38,6 +46,16 @@ export default function ProductCard({ product }: ProductCardProps) {
           <span>Stock: {product.stock}</span>
         </div>
       </Link>
+
+      {state.isAuthenticated && (
+        <div className={styles.actions}>
+          <DeleteProductButton
+            productId={product.id}
+            productTitle={product.title}
+            onDelete={removeProduct}
+          />
+        </div>
+      )}
     </article>
   );
 }

@@ -68,3 +68,14 @@
   outline-offset: 4px;
   border-radius: 8px;
 }
+
+.actions {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.actions button {
+  width: 100%;
+  font-size: 14px;
+}
