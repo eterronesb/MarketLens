@@ -7,6 +7,8 @@ import type { Product } from "@/types/product";
 import { useAuth } from "@/hooks/useAuth";
 import ProductEditForm from "./ProductEditForm";
 import styles from "./ProductDetail.module.css";
+import { useRouter } from "next/navigation";
+import DeleteProductButton from "./DeleteProductButton";
 
 interface ProductDetailProps {
   product: Product;
@@ -16,6 +18,7 @@ export default function ProductDetail({
   product,
 }: ProductDetailProps) {
   const { state } = useAuth();
+  const router = useRouter();
 
   const [currentProduct, setCurrentProduct] = useState(product);
   const [isEditing, setIsEditing] = useState(false);
@@ -30,6 +33,10 @@ export default function ProductDetail({
   function handleEdit() {
     setMessage("");
     setIsEditing(true);
+  }
+
+  function handleDelete() {
+  router.replace("/");
   }
 
   return (
@@ -95,6 +102,12 @@ export default function ProductDetail({
                   >
                     Editar producto
                   </button>
+
+                  <DeleteProductButton
+                    productId={currentProduct.id}
+                    productTitle={currentProduct.title}
+                    onDelete={handleDelete}
+                  />
                 </div>
               )}
             </>
