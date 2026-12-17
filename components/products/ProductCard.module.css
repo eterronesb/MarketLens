@@ -53,3 +53,29 @@
   font-weight: bold;
   color: #a16207;
 }
+
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.actions {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.actions button {
+  width: 100%;
+  font-size: 14px;
+}
